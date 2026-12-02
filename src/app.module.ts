@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { RequestMetricsModule } from './common/request-metrics/request-metrics.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ModulesModule } from './modules';
@@ -7,6 +8,7 @@ import { AppController } from './app.controller';
 
 @Module({
   imports: [
+    RequestMetricsModule.forRoot('interop'),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
